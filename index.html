@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IDK</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <!--stuff you can see only in the office-->
+  <div class="office_view">
+    <div id="office-world">
+
+      <img id="office-img" src="png/office/sprite-1-1.png" draggable="false" alt="Office" />
+      <img id="left-panel-img" src="png/panel/left_panel_0.png" draggable="false" alt="left-panel" />
+      <img id="right-panel-img" src="png/panel/right_panel_0.png" draggable="false" alt="right-panel" />
+      <img id="left-door-img" src="png/doors/left_door_1.png" draggable="false" alt="left-door"/>
+      <img id="right-door-img" src="png/doors/right_door_1.png" draggable="false" alt="right-door"/>
+
+      <div id="freddy-nose" class ="hitbox"></div>
+
+      <div id="left-light" class="hitbox"></div>
+      <div id="right-light" class="hitbox"></div>
+      <div id="left-door" class="hitbox"></div>
+      <div id="right-door" class="hitbox"></div>
+    </div>
+  </div>
+  <!--stuff you can see only in cam or that is better to put here-->
+  <div class="camera_view">
+    <img id="camera-img" src="png/camera/camera screen/CAM-1A.png" draggable="false" alt="CAM-1A" />
+  </div>
+  <!--hud-->
+  <div class="hud">
+    <img id="camera-static" src="png/camera/static/static_1.png" draggable="false" alt="static" />
+    <div id="stuff-not-clickable">
+      <img id="red-recording-dot" src="png/hud/record-dot.png" draggable="false" alt="record-dot" />
+      <img id="white-cam-border" src="png/hud/white_cam_border.png" draggable="false" alt="border-cam" />
+    </div>
+    <div id="map-wrapper">
+      <img id="map" src="png/hud/map.png" draggable="false" alt="map" />
+      <img id="cam-1a" class="hitbox-cam" data-cam="CAM-1A" src="png/hud/active_cam_button.png" draggable="false" alt="CAM-1A" />
+      <img id="cam-1b" class="hitbox-cam" data-cam="CAM-1B" src="png/hud/cam-button.png" draggable="false" alt="CAM-1B" />
+      <img id="cam-1c" class="hitbox-cam" data-cam="CAM-1C" src="png/hud/cam-button.png" draggable="false" alt="CAM-1C" />
+      <img id="cam-2a" class="hitbox-cam" data-cam="CAM-2A" src="png/hud/cam-button.png" draggable="false" alt="CAM-2A" />
+      <img id="cam-2b" class="hitbox-cam" data-cam="CAM-2B" src="png/hud/cam-button.png" draggable="false" alt="CAM-2B" />
+      <img id="cam-3"  class="hitbox-cam" data-cam="CAM-3"  src="png/hud/cam-button.png" draggable="false" alt="CAM-3" />
+      <img id="cam-4a" class="hitbox-cam" data-cam="CAM-4A" src="png/hud/cam-button.png" draggable="false" alt="CAM-4A" />
+      <img id="cam-4b" class="hitbox-cam" data-cam="CAM-4B" src="png/hud/cam-button.png" draggable="false" alt="CAM-4B" />
+      <img id="cam-5"  class="hitbox-cam" data-cam="CAM-5"  src="png/hud/cam-button.png" draggable="false" alt="CAM-5" />
+      <img id="cam-6"  class="hitbox-cam" data-cam="CAM-6"  src="png/hud/cam-button.png" draggable="false" alt="CAM-6" />
+      <img id="cam-7"  class="hitbox-cam" data-cam="CAM-7"  src="png/hud/cam-button.png" draggable="false" alt="CAM-7" />      
+    </div>
+    <div id="monitor-trigger">
+      <img id="cam-trigger-hud" src="png/hud/cam_trigger.png" draggable="false" alt="cam_trigger" />
+      <img id="cam-img-animation" src="png/camera/flipping-animation/cam_flip_1.png" draggable="false" alt="cam-animation" />
+    </div>
+  </div>
+
+</body>
+</html>
