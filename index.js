@@ -72,47 +72,78 @@ let foxy_is_attacking = false;
 let freddy_is_at_the_door = false;
 let freddy_is_coming = false;
 let golden_freddy_is_in_the_office = false;
+const isMobile = window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+
+if (isMobile) {
+    // --- COMANDI TELEFONO (Touch) ---
+    let lastTouchX = 0;
+
+    officeView.addEventListener('touchstart', (e) => {
+        if (camera_up || power_out) return;
+        lastTouchX = e.touches[0].clientX;
+    }, { passive: true });
+
+    officeView.addEventListener('touchmove', (e) => {
+        if (camera_up || power_out) return;
+        const touchX = e.touches[0].clientX;
+        const deltaX = touchX - lastTouchX;
+        lastTouchX = touchX;
+
+        const maxScroll = GetMaxScroll();
+        currentX += deltaX * 1.5;
+        currentX = Math.max(-maxScroll, Math.min(0, currentX));
+        office_world.style.transform = `translate3d(${currentX}px, 0, 0)`;
+    }, { passive: true });
+
+    monitorTrigger.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        if (power_out || camera_animation) return;
+        camera_up = !camera_up;
+        if (camera_up) openCamera();
+        else closeCamera();
+    }, { passive: false });
+
+} else {
 
 
-
-window.addEventListener('mousemove', (event) => {
+ window.addEventListener('mousemove', (event) => {
   mouseratio = event.clientX / window.innerWidth;
-});
+ });
 
 
-function GetMaxScroll() {
+ function GetMaxScroll() {
   return Math.max(0, office_world.getBoundingClientRect().width - officeView.offsetWidth);
-}
+ }
 
 
 
-function updatecamera(now) {
+ function updatecamera(now) {
   requestAnimationFrame(updatecamera);
   
-  const elapsed = now - then;
-  if (elapsed < fpsInterval) return;
-  then = now - (elapsed % fpsInterval);
+   const elapsed = now - then;
+   if (elapsed < fpsInterval) return;
+   then = now - (elapsed % fpsInterval);
 
-  for (let i = frameWaiters.length - 1; i >= 0; i--) {
-    frameWaiters[i].remaining--;
-    if (frameWaiters[i].remaining <= 0) {
-      frameWaiters[i].finished();
-      frameWaiters.splice(i, 1);
-    }
-  }
+   for (let i = frameWaiters.length - 1; i >= 0; i--) {
+     frameWaiters[i].remaining--;
+     if (frameWaiters[i].remaining <= 0) {
+       frameWaiters[i].finished();
+       frameWaiters.splice(i, 1);
+     }
+   }
+ 
+   // --- SE IL MONITOR È SU: PANNING AUTOMATICO TELECAMERA ---
+   if (camera_up && !camera_animation) {
+     const maxCamScroll = Math.max(0, cameraImg.offsetWidth - cameraView.offsetWidth);
+ 
+     if (camPauseFrames > 0) {
+       camPauseFrames--;
+      } else {
+       const camSpeed = cameraImg.offsetWidth * 0.0012; // Velocità lenta stile FNaF 1
+       camX += camSpeed * camDirection;
 
-  // --- SE IL MONITOR È SU: PANNING AUTOMATICO TELECAMERA ---
-  if (camera_up && !camera_animation) {
-    const maxCamScroll = Math.max(0, cameraImg.offsetWidth - cameraView.offsetWidth);
-
-    if (camPauseFrames > 0) {
-      camPauseFrames--;
-    } else {
-      const camSpeed = cameraImg.offsetWidth * 0.0012; // Velocità lenta stile FNaF 1
-      camX += camSpeed * camDirection;
-
-      // Arrivato al bordo destro
-      if (camX <= -maxCamScroll) {
+       // Arrivato al bordo destro
+       if (camX <= -maxCamScroll) {
         camX = -maxCamScroll;
         camDirection = 1;
         camPauseFrames = 150; // Pausa di ~2.5 secondi a 60 FPS
@@ -148,7 +179,7 @@ function updatecamera(now) {
   currentX = Math.max(-maxScroll, Math.min(0, currentX));
 
   office_world.style.transform = `translate3d(${currentX}px, 0, 0)`;
-}
+}}
 
 // Avvio sicuro sia se l'immagine è già in cache sia al caricamento
 function start() {
